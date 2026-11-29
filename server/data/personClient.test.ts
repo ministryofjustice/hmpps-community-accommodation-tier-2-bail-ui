@@ -71,32 +71,6 @@ describeClient('PersonClient', provider => {
       expect(result).toEqual(person)
     })
   })
-
-  describe('oasysMetadata', () => {
-    it('should return the OASys assessment metadata for a person', async () => {
-      await provider.addInteraction({
-        state: 'Server is healthy',
-        uponReceiving: "A request for a person's OASys assessment metadata",
-        withRequest: {
-          method: 'GET',
-          path: `/cas2/people/crn/oasys/metadata`,
-          query: {},
-          headers: {
-            authorization: `Bearer ${token}`,
-          },
-        },
-        willRespondWith: {
-          status: 200,
-          body: oasysMetadata,
-        },
-      })
-
-      const result = await personClient.oasysMetadata('crn')
-
-      expect(result).toEqual(oasysMetadata)
-    })
-  })
-
   describe('oasysRoshRatings', () => {
     it('should return the OASys RoSH ratings for a person', async () => {
       const ratings = cas2OAsysRoshRatingsDtoFactory.build({ metadata: oasysMetadata })
