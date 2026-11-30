@@ -1,6 +1,6 @@
 import {
   Cas2Application as Application,
-  Cas2ApplicationSummary,
+  Cas2ApplicationSummaryDto,
   SubmitCas2Application,
   UpdateCas2Application,
 } from '@approved-premises/api'
@@ -27,12 +27,12 @@ export default class ApplicationClient {
     })
   }
 
-  async all(): Promise<Array<Cas2ApplicationSummary>> {
-    return this.restClient.get<Array<Cas2ApplicationSummary>>({ path: paths.applications.index.pattern })
+  async all(): Promise<Array<Cas2ApplicationSummaryDto>> {
+    return this.restClient.get<Array<Cas2ApplicationSummaryDto>>({ path: paths.applications.index.pattern })
   }
 
-  async getAllByPrison(prisonCode: string, pageNumber: number): Promise<PaginatedResponse<Cas2ApplicationSummary>> {
-    return this.restClient.getPaginatedResponse<Cas2ApplicationSummary>({
+  async getAllByPrison(prisonCode: string, pageNumber: number): Promise<PaginatedResponse<Cas2ApplicationSummaryDto>> {
+    return this.restClient.getPaginatedResponse<Cas2ApplicationSummaryDto>({
       path: paths.applications.index.pattern,
       page: pageNumber.toString(),
       query: { isSubmitted: 'true', prisonCode },
@@ -43,7 +43,7 @@ export default class ApplicationClient {
     applicationOrigin: string,
     crnOrNomsNumber: string | undefined,
     pageNumber: number,
-  ): Promise<PaginatedResponse<Cas2ApplicationSummary>> {
+  ): Promise<PaginatedResponse<Cas2ApplicationSummaryDto>> {
     const query: Record<string, string> = {
       isSubmitted: 'true',
       applicationOrigin,
@@ -52,7 +52,7 @@ export default class ApplicationClient {
     if (crnOrNomsNumber) {
       query.crnOrNomsNumber = crnOrNomsNumber
     }
-    return this.restClient.getPaginatedResponse<Cas2ApplicationSummary>({
+    return this.restClient.getPaginatedResponse<Cas2ApplicationSummaryDto>({
       path: paths.applications.index.pattern,
       page: pageNumber.toString(),
       query,

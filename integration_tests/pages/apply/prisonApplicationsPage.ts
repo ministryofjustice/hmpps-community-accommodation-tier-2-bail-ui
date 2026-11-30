@@ -1,4 +1,4 @@
-import { Cas2ApplicationSummary } from '@approved-premises/api'
+import { Cas2ApplicationSummaryDto } from '@approved-premises/api'
 import paths from '../../../server/paths/apply'
 import Page from '../page'
 import { cohortLabel } from '../../../server/utils/applications/cohortLabels'
@@ -15,7 +15,7 @@ export default class PrisonApplicationsPage extends Page {
     return new PrisonApplicationsPage()
   }
 
-  shouldShowApplications(applications: Array<Cas2ApplicationSummary>): void {
+  shouldShowApplications(applications: Array<Cas2ApplicationSummaryDto>): void {
     applications.forEach(application => {
       this.getApplicationRow(application).within(() => {
         this.shouldShowApplicationName(application)

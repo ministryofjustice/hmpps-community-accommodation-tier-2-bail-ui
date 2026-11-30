@@ -1,6 +1,6 @@
 import type {
   Cas2SubmittedApplicationSummary,
-  Cas2ApplicationSummary,
+  Cas2ApplicationSummaryDto,
   Cas2Application,
   Found,
   LimitedAccess,
@@ -15,7 +15,7 @@ import { formatLines } from './viewUtils'
 import { summaryListItem } from './formUtils'
 import { cohortLabel } from './applications/cohortLabels'
 
-export const inProgressApplicationTableRows = (applications: Array<Cas2ApplicationSummary>): Array<TableRow> => {
+export const inProgressApplicationTableRows = (applications: Array<Cas2ApplicationSummaryDto>): Array<TableRow> => {
   return applications.map(application => {
     return [
       personNameCell(application.personSummary, application.id, false, true),
@@ -30,7 +30,7 @@ export const inProgressApplicationTableRows = (applications: Array<Cas2Applicati
 }
 
 export const submittedApplicationTableRows = (
-  applications: Array<Cas2ApplicationSummary>,
+  applications: Array<Cas2ApplicationSummaryDto>,
   isAssessPath: boolean = false,
 ): Array<TableRow> => {
   return applications.map(application => {
@@ -45,7 +45,7 @@ export const submittedApplicationTableRows = (
   })
 }
 
-export const prisonApplicationTableRows = (applications: Array<Cas2ApplicationSummary>): Array<TableRow> => {
+export const prisonApplicationTableRows = (applications: Array<Cas2ApplicationSummaryDto>): Array<TableRow> => {
   return applications.map(application => {
     return [
       personNameCell(application.personSummary, application.id),

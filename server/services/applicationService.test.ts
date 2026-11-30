@@ -1,7 +1,7 @@
 import { DeepMocked, createMock } from '@golevelup/ts-jest'
 import type { Request } from 'express'
 import {
-  Cas2ApplicationSummary,
+  Cas2ApplicationSummaryDto,
   SubmitCas2Application,
   ApplicationOrigin,
   UpdateCas2Application,
@@ -100,7 +100,7 @@ describe('ApplicationService', () => {
         totalPages: '50',
         totalResults: '500',
         pageNumber: '2',
-      }) as PaginatedResponse<Cas2ApplicationSummary>
+      }) as PaginatedResponse<Cas2ApplicationSummaryDto>
 
       applicationClient.getAllByPrison.mockResolvedValue(paginatedResponse)
 
@@ -128,7 +128,7 @@ describe('ApplicationService', () => {
         totalPages: '10',
         totalResults: '100',
         pageNumber: '2',
-      }) as PaginatedResponse<Cas2ApplicationSummary>
+      }) as PaginatedResponse<Cas2ApplicationSummaryDto>
 
       applicationClient.getAllByOrigin.mockResolvedValue(paginatedResponse)
 
@@ -153,7 +153,7 @@ describe('ApplicationService', () => {
         totalPages: '10',
         totalResults: '100',
         pageNumber: '2',
-      }) as PaginatedResponse<Cas2ApplicationSummary>
+      }) as PaginatedResponse<Cas2ApplicationSummaryDto>
 
       applicationClient.getAllByOrigin.mockResolvedValue(paginatedResponse)
 

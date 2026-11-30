@@ -2,7 +2,7 @@ import 'cypress-axe'
 import { Result } from 'axe-core'
 import {
   Cas2Application as Application,
-  Cas2ApplicationSummary,
+  Cas2ApplicationSummaryDto,
   FullPerson,
   Cas2SubmittedApplication as SubmittedApplication,
 } from '@approved-premises/api'
@@ -187,7 +187,7 @@ export default abstract class Page {
     })
   }
 
-  shouldShowApplications(applications: Array<Cas2ApplicationSummary>, inProgress = false): void {
+  shouldShowApplications(applications: Array<Cas2ApplicationSummaryDto>, inProgress = false): void {
     applications.forEach(application => {
       this.getApplicationRow(application).within(() => {
         this.shouldShowApplicationName(application, inProgress)
@@ -195,13 +195,13 @@ export default abstract class Page {
     })
   }
 
-  protected getApplicationRow(application: Cas2ApplicationSummary): PageElement {
+  protected getApplicationRow(application: Cas2ApplicationSummaryDto): PageElement {
     return application.personSummary.personType === 'Found'
       ? cy.get(`a[data-cy-id="${application.id}"]`).closest('tr')
       : cy.contains('tr', application.crn)
   }
 
-  protected shouldShowApplicationName(application: Cas2ApplicationSummary, inProgress = false): void {
+  protected shouldShowApplicationName(application: Cas2ApplicationSummaryDto, inProgress = false): void {
     const { personSummary } = application
     cy.get('th')
       .first()
