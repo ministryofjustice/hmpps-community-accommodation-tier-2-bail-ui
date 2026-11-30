@@ -180,7 +180,8 @@ describe('catchAPIErrorOrPropogate', () => {
 })
 
 describe('fetchErrorsAndUserInput', () => {
-  const request = createMock<Request>({})
+  const flash = jest.fn()
+  const request = createMock<Request>({ flash })
 
   let errors: ErrorMessages
   let userInput: Record<string, unknown>
@@ -189,7 +190,7 @@ describe('fetchErrorsAndUserInput', () => {
   let errorStatusCode: string
 
   beforeEach(() => {
-    ;(request.flash as jest.Mock).mockImplementation((message: string) => {
+    flash.mockImplementation((message: string) => {
       return {
         errors: [errors],
         userInput: [userInput],
@@ -228,9 +229,8 @@ describe('fetchErrorsAndUserInput', () => {
 describe('firstFlashItem', () => {
   describe('when there is an item', () => {
     it('returns the first flash item', () => {
-      const request = createMock<Request>({})
       const flashMessage = 'flash message'
-      ;(request.flash as jest.Mock).mockImplementation(() => [flashMessage])
+      const request = createMock<Request>({ flash: jest.fn().mockReturnValue([flashMessage]) })
 
       const result = firstFlashItem(request, 'key')
 
@@ -240,8 +240,7 @@ describe('firstFlashItem', () => {
 
   describe('when there is nothing in the flash', () => {
     it('returns undefined', () => {
-      const request = createMock<Request>({})
-      ;(request.flash as jest.Mock).mockImplementation(() => null)
+      const request = createMock<Request>({ flash: jest.fn().mockReturnValue(null) })
 
       const result = firstFlashItem(request, 'key')
 
@@ -257,7 +256,6 @@ describe('addErrorMessagesToFlash', () => {
     const errorStatusCode = '404'
 
     const request = createMock<Request>({})
-    request.flash = jest.fn()
     request.body = { field: 'value' }
 
     addErrorMessagesToFlash(request, key, message, errorStatusCode)

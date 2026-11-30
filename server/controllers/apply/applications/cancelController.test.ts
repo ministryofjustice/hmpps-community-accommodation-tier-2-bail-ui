@@ -29,8 +29,6 @@ describe('cancelController', () => {
       user: { token },
     })
 
-    request.flash = jest.fn()
-
     response = createMock<Response>({})
   })
 
