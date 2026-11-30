@@ -64,7 +64,7 @@ describe('reportsController', () => {
     })
 
     it('redirects back to new if there is an error', async () => {
-      ;(reportService.getReport as jest.Mock).mockRejectedValue(new Error())
+      reportService.getReport.mockRejectedValue(new Error())
 
       const requestHandler = reportsController.create()
 

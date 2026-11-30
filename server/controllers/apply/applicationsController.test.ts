@@ -84,6 +84,7 @@ describe('applicationsController', () => {
 
     request = createMock<Request>({
       user: { token },
+      flash: jest.fn(),
       headers: {
         referer: 'some-referer/',
       },
@@ -1104,7 +1105,6 @@ describe('applicationsController', () => {
         page: 'example-page',
         task: 'example-task',
       }
-      request.flash = jest.fn()
 
       const PageConstructor = jest.fn()
       ;(getPage as jest.Mock).mockReturnValue(PageConstructor)
