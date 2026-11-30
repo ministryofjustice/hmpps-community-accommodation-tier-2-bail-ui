@@ -20,7 +20,6 @@ export default {
     searchByCrn: peoplePath.path('search-by-crn/:crn'),
     oasys: {
       riskToSelf: oasysPath.path('risk-to-self'),
-      metadata: oasysPath.path('metadata'),
       roshRatings: oasysPath.path('rosh-ratings'),
       roshSummary: oasysPath.path('rosh-summary'),
     },
