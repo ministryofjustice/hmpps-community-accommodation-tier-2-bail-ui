@@ -1,12 +1,12 @@
 import { Factory } from 'fishery'
 import { faker } from '@faker-js/faker'
-import { Cas2CohortDto, Cas2ApplicationSummary } from '@approved-premises/api'
+import { Cas2CohortDto, Cas2ApplicationSummaryDto } from '@approved-premises/api'
 
 import { DateFormats } from '../../utils/dateUtils'
 import latestStatusUpdateFactory from './latestStatusUpdate'
 import { cohortLabels } from '../../utils/applications/cohortLabels'
 
-export default Factory.define<Cas2ApplicationSummary>(() => {
+export default Factory.define<Cas2ApplicationSummaryDto>(() => {
   const crn = `C${faker.number.int({ min: 100000, max: 999999 })}`
   const name = faker.person.fullName()
 

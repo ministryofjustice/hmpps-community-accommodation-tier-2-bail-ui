@@ -1,6 +1,6 @@
 import type { NextFunction, Request, RequestHandler, Response } from 'express'
 import { DeepMocked, createMock } from '@golevelup/ts-jest'
-import { Cas2Application as Application, Cas2ApplicationSummary } from '@approved-premises/api'
+import { Cas2Application as Application, Cas2ApplicationSummaryDto } from '@approved-premises/api'
 import {
   NewCohortApplicationOrigin,
   ApplicationDocument,
@@ -63,7 +63,7 @@ describe('applicationsController', () => {
     totalPages: '1',
     totalResults: '3',
     pageSize: '10',
-  } as PaginatedResponse<Cas2ApplicationSummary>
+  } as PaginatedResponse<Cas2ApplicationSummaryDto>
 
   applicationService.getAllForLoggedInUser.mockResolvedValue(applications)
 
