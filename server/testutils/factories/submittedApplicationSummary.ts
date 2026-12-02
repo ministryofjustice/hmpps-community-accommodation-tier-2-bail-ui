@@ -3,7 +3,6 @@ import { faker } from '@faker-js/faker'
 import { Cas2SubmittedApplicationSummary } from '@approved-premises/api'
 
 import { DateFormats } from '../../utils/dateUtils'
-import { fullPersonFactory } from './person'
 
 export default Factory.define<Cas2SubmittedApplicationSummary>(() => {
   const crn = faker.string.alphanumeric(5)
@@ -11,12 +10,9 @@ export default Factory.define<Cas2SubmittedApplicationSummary>(() => {
 
   return {
     id: faker.string.uuid(),
-    type: 'CAS2V2',
-    person: fullPersonFactory.build(),
     createdAt: DateFormats.dateObjToIsoDateTime(faker.date.past()),
     submittedAt: DateFormats.dateObjToIsoDateTime(faker.date.past()),
     createdByUserId: faker.string.uuid(),
-    status: 'submitted',
     crn,
     nomsNumber: faker.string.alphanumeric(5),
     nacroReferralId: faker.string.uuid(),

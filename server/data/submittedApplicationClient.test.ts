@@ -2,6 +2,7 @@ import SubmittedApplicationClient from './submittedApplicationClient'
 import { applicationFactory, applicationNoteFactory, submittedApplicationFactory } from '../testutils/factories'
 import paths from '../paths/api'
 import describeClient from '../testutils/describeClient'
+import submittedApplicationSummary from '../testutils/factories/submittedApplicationSummary'
 
 describeClient('SubmittedApplicationClient', provider => {
   let submittedApplicationClient: SubmittedApplicationClient
@@ -50,7 +51,7 @@ describeClient('SubmittedApplicationClient', provider => {
     })
 
     it('should return submitted applications matching a CRN, NOMIS number or Nacro reference', async () => {
-      const submittedApplications = submittedApplicationFactory.buildList(1)
+      const submittedApplications = submittedApplicationSummary.buildList(1)
 
       await provider.addInteraction({
         state: 'Server is healthy',
