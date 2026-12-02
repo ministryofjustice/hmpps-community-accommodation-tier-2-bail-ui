@@ -65,6 +65,7 @@ export const assessmentsTableRows = (applications: Array<Cas2SubmittedApplicatio
       personNameCell(application.personSummary, application.id, true),
       textValue(application.nomsNumber),
       textValue(application.crn),
+      textValue(application.nacroReferralId),
       textValue(DateFormats.isoDateToUIDate(application.submittedAt, { format: 'medium' })),
     ]
   })

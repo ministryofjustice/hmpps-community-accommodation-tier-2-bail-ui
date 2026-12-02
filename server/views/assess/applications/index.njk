@@ -20,29 +20,50 @@
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">CAS2 for bail</h1>
       {{ showErrorSummary(errorSummary) }}
+    </div>
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <div class="cas-search-container govuk-grid-column-two-thirds govuk-!-margin-bottom-6 govuk-!-padding-left-6">
+        <form action="{{ paths.submittedApplications.index() }}" method="get">
+          {{ formPageInput({
+            label: {
+              classes: "govuk-!-font-weight-bold govuk-!-margin-top-6",
+              text: "Find a referral"
+            },
+            hint: {
+              text: "Search by CRN, NOMIS number or Nacro reference ID"
+            },
+            fieldName: "crnNomisOrNacroRef",
+            classes: "govuk-!-width-three-quarters"
+          }, fetchContext()) }}
+
+          <div class="govuk-button-group">
+            {{ govukButton({
+              text: "Search",
+              attributes: { id: "search-button" },
+              preventDoubleClick: true
+            }) }}
+
+            <a href="{{ paths.submittedApplications.index() }}" class="govuk-link govuk-link--no-visited-state">Clear search results</a>
+          </div>
+        </form>
+      </div>
+
       <div data-testid="submitted-applications">
-        {{  
-    
-        applicationsTable(
-            "Submitted", 
+        {{ applicationsTable(
+            "Submitted",
             [
-              {
-                text: "Person"
-              },
-              {
-                text: "Prison number"
-              },
-              {
-                text: "Case reference number (CRN)"
-              },
-              {
-                text: "Date submitted"
-              }
+              { text: "Person" },
+              { text: "Prison number" },
+              { text: "Case reference number (CRN)" },
+              { text: "Nacro reference number" },
+              { text: "Date submitted" }
             ],
             assessmentsTableRows(applications)
           )
-
-      }}
+        }}
       </div>
 
       {{ govukPagination(pagination(pageNumber, totalPages, hrefPrefix)) }}

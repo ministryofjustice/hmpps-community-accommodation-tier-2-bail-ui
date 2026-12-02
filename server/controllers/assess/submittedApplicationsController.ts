@@ -12,9 +12,15 @@ export default class SubmittedApplicationsController {
 
   index(): RequestHandler {
     return async (req: Request, res: Response) => {
-      const { pageNumber, hrefPrefix } = getPaginationDetails(req, assessPaths.submittedApplications.index({}))
+      const crnNomisOrNacroRef = req.query.crnNomisOrNacroRef as string
+      const paginationParams = crnNomisOrNacroRef ? { crnNomisOrNacroRef } : {}
+      const { pageNumber, hrefPrefix } = getPaginationDetails(
+        req,
+        assessPaths.submittedApplications.index({}),
+        paginationParams,
+      )
 
-      const result = await this.submittedApplicationService.getAll(req.user.token, pageNumber)
+      const result = await this.submittedApplicationService.getAll(req.user.token, pageNumber, crnNomisOrNacroRef)
 
       return res.render('assess/applications/index', {
         applications: result.data,
@@ -22,6 +28,7 @@ export default class SubmittedApplicationsController {
         totalPages: Number(result.totalPages),
         hrefPrefix,
         pageHeading: 'Submitted Applications',
+        crnNomisOrNacroRef,
       })
     }
   }

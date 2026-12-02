@@ -1,4 +1,5 @@
 import paths from '../../server/paths/static'
+import assessPaths from '../../server/paths/assess'
 import Page, { PageElement } from './page'
 
 export default class HomePage extends Page {
@@ -24,6 +25,12 @@ export default class HomePage extends Page {
 
   shouldNotShowCards(sections: Array<string>) {
     sections.forEach(section => cy.get(`[data-cy-card-section="${section}"]`).should('not.exist'))
+  }
+
+  shouldShowViewAllReferralsLink(): void {
+    cy.get('[data-cy-card-section="view-all-referrals"]')
+      .contains('a', 'View all referrals')
+      .should('have.attr', 'href', assessPaths.submittedApplications.index({}))
   }
 
   headerUserName = (): PageElement => cy.get('[data-qa=header-user-name]')

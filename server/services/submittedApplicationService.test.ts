@@ -53,7 +53,30 @@ describe('SubmittedApplicationService', () => {
       expect(result.totalResults).toEqual('500')
 
       expect(submittedApplicationClientFactory).toHaveBeenCalledWith(token)
-      expect(submittedApplicationClient.all).toHaveBeenCalledWith(2)
+      expect(submittedApplicationClient.all).toHaveBeenCalledWith(2, undefined)
+    })
+
+    it('calls APIs index method when searching for a CRN, NOMIS number or Nacro reference', async () => {
+      const submittedApplicationSummaries = submittedApplicationSummary.buildList(2)
+      const crnNomisOrNacroRef = 'X123456'
+      const paginatedResponse = paginatedResponseFactory.build({
+        data: submittedApplicationSummaries,
+        totalPages: '50',
+        totalResults: '500',
+        pageNumber: '2',
+      }) as PaginatedResponse<Cas2SubmittedApplicationSummary>
+      submittedApplicationClient.all.mockResolvedValue(paginatedResponse)
+
+      const result = await service.getAll(token, 2, crnNomisOrNacroRef)
+
+      expect(result.data).toEqual(submittedApplicationSummaries)
+      expect(result.pageNumber).toEqual('2')
+      expect(result.pageSize).toEqual('10')
+      expect(result.totalPages).toEqual('50')
+      expect(result.totalResults).toEqual('500')
+
+      expect(submittedApplicationClientFactory).toHaveBeenCalledWith(token)
+      expect(submittedApplicationClient.all).toHaveBeenCalledWith(2, crnNomisOrNacroRef)
     })
   })
 

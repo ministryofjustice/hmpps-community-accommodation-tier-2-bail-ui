@@ -48,6 +48,42 @@ describeClient('SubmittedApplicationClient', provider => {
         pageSize: '10',
       })
     })
+
+    it('should return submitted applications matching a CRN, NOMIS number or Nacro reference', async () => {
+      const submittedApplications = submittedApplicationFactory.buildList(1)
+
+      await provider.addInteraction({
+        state: 'Server is healthy',
+        uponReceiving: 'A request for submitted applications matching a search term',
+        withRequest: {
+          method: 'GET',
+          path: paths.submissions.index.pattern,
+          query: { page: '1', crnNomisOrNacroRef: 'X123456' },
+          headers: {
+            authorization: `Bearer ${token}`,
+          },
+        },
+        willRespondWith: {
+          status: 200,
+          body: submittedApplications,
+          headers: {
+            'X-Pagination-TotalPages': '1',
+            'X-Pagination-TotalResults': '1',
+            'X-Pagination-PageSize': '10',
+          },
+        },
+      })
+
+      const result = await submittedApplicationClient.all(1, 'X123456')
+
+      expect(result).toEqual({
+        data: submittedApplications,
+        pageNumber: '1',
+        totalPages: '1',
+        totalResults: '1',
+        pageSize: '10',
+      })
+    })
   })
 
   describe('find', () => {
