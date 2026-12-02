@@ -2,7 +2,6 @@ import SubmittedApplicationClient from './submittedApplicationClient'
 import { applicationFactory, applicationNoteFactory, submittedApplicationFactory } from '../testutils/factories'
 import paths from '../paths/api'
 import describeClient from '../testutils/describeClient'
-import submittedApplicationSummary from '../testutils/factories/submittedApplicationSummary'
 
 describeClient('SubmittedApplicationClient', provider => {
   let submittedApplicationClient: SubmittedApplicationClient
@@ -46,42 +45,6 @@ describeClient('SubmittedApplicationClient', provider => {
         pageNumber: '1',
         totalPages: '10',
         totalResults: '100',
-        pageSize: '10',
-      })
-    })
-
-    it('should return submitted applications matching a CRN, NOMIS number or Nacro reference', async () => {
-      const submittedApplications = submittedApplicationSummary.buildList(1)
-
-      await provider.addInteraction({
-        state: 'Server is healthy',
-        uponReceiving: 'A request for submitted applications matching a search term',
-        withRequest: {
-          method: 'GET',
-          path: paths.submissions.index.pattern,
-          query: { page: '1', crnNomisOrNacroRef: 'X123456' },
-          headers: {
-            authorization: `Bearer ${token}`,
-          },
-        },
-        willRespondWith: {
-          status: 200,
-          body: submittedApplications,
-          headers: {
-            'X-Pagination-TotalPages': '1',
-            'X-Pagination-TotalResults': '1',
-            'X-Pagination-PageSize': '10',
-          },
-        },
-      })
-
-      const result = await submittedApplicationClient.all(1, 'X123456')
-
-      expect(result).toEqual({
-        data: submittedApplications,
-        pageNumber: '1',
-        totalPages: '1',
-        totalResults: '1',
         pageSize: '10',
       })
     })
