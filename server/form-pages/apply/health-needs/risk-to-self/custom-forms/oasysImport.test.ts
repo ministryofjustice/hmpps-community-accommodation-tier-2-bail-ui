@@ -72,7 +72,7 @@ describe('OasysImport', () => {
           },
         }
 
-        ;(dataServices.personService.getOasysRiskToSelf as jest.Mock).mockResolvedValue(oasys)
+        dataServices.personService.getOasysRiskToSelf.mockResolvedValue(oasys)
 
         const page = (await OasysImport.initialize({}, application, request, dataServices)) as OasysImport
 
@@ -88,7 +88,7 @@ describe('OasysImport', () => {
             metadata: { hasApplicableAssessment: true, dateCompleted: null },
           })
 
-          ;(dataServices.personService.getOasysRiskToSelf as jest.Mock).mockResolvedValue(oasysIncomplete)
+          dataServices.personService.getOasysRiskToSelf.mockResolvedValue(oasysIncomplete)
 
           const page = (await OasysImport.initialize({}, application, request, dataServices)) as OasysImport
 
@@ -99,7 +99,7 @@ describe('OasysImport', () => {
 
     describe('when there is no applicable assessment to import', () => {
       it('sets hasOasysRecord to false so the no OASys record page is shown', async () => {
-        ;(dataServices.personService.getOasysRiskToSelf as jest.Mock).mockResolvedValue(null)
+        dataServices.personService.getOasysRiskToSelf.mockResolvedValue(null)
 
         const page = (await OasysImport.initialize({}, application, request, dataServices)) as OasysImport
 
@@ -111,7 +111,7 @@ describe('OasysImport', () => {
 
     describe('when oasys sections are not returned', () => {
       it('sets hasOasysRecord to false when there has been an error', async () => {
-        ;(dataServices.personService.getOasysRiskToSelf as jest.Mock).mockRejectedValue(new Error())
+        dataServices.personService.getOasysRiskToSelf.mockRejectedValue(new Error())
 
         const page = (await OasysImport.initialize({}, application, request, dataServices)) as OasysImport
 

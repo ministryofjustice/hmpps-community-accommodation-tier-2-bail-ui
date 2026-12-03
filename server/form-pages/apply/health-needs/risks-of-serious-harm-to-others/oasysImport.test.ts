@@ -86,8 +86,8 @@ describe('OasysImport', () => {
           },
         }
 
-        ;(dataServices.personService.getOasysRosh as jest.Mock).mockResolvedValue(oasys)
-        ;(dataServices.personService.getRoshRisks as jest.Mock).mockResolvedValue(roshRisksEnvelope)
+        dataServices.personService.getOasysRosh.mockResolvedValue(oasys)
+        dataServices.personService.getRoshRisks.mockResolvedValue(roshRisksEnvelope)
 
         const page = (await OasysImport.initialize(
           {},
@@ -106,8 +106,8 @@ describe('OasysImport', () => {
         it('does not assign a completed date', async () => {
           const oasysIncomplete = buildOasys({ dateCompleted: null })
 
-          ;(dataServices.personService.getOasysRosh as jest.Mock).mockResolvedValue(oasysIncomplete)
-          ;(dataServices.personService.getRoshRisks as jest.Mock).mockResolvedValue(null)
+          dataServices.personService.getOasysRosh.mockResolvedValue(oasysIncomplete)
+          dataServices.personService.getRoshRisks.mockResolvedValue(null)
 
           const page = (await OasysImport.initialize(
             {},
@@ -123,7 +123,7 @@ describe('OasysImport', () => {
 
     describe('when there is no applicable assessment to import', () => {
       it('sets hasOasysRecord to false so the no OASys record page is shown', async () => {
-        ;(dataServices.personService.getOasysRosh as jest.Mock).mockResolvedValue(null)
+        dataServices.personService.getOasysRosh.mockResolvedValue(null)
 
         const page = (await OasysImport.initialize(
           {},
@@ -138,7 +138,7 @@ describe('OasysImport', () => {
 
     describe('when oasys sections are not returned', () => {
       it('sets hasOasysRecord to false when an error is returned', async () => {
-        ;(dataServices.personService.getOasysRosh as jest.Mock).mockRejectedValue(new Error())
+        dataServices.personService.getOasysRosh.mockRejectedValue(new Error())
 
         const page = (await OasysImport.initialize(
           {},

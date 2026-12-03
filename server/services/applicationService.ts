@@ -1,5 +1,5 @@
 import type { Request } from 'express'
-import { Cas2CohortDto, Cas2Application, Cas2ApplicationSummary } from '@approved-premises/api'
+import { Cas2CohortDto, Cas2Application, Cas2ApplicationSummaryDto } from '@approved-premises/api'
 import type { BailApplicationOrigin, DataServices, GroupedApplications, PaginatedResponse } from '@approved-premises/ui'
 import { getBody, getPageName, getTaskName, pageBodyShallowEquals } from '../form-pages/utils'
 import type { ApplicationClient, RestClientBuilder } from '../data'
@@ -55,7 +55,7 @@ export default class ApplicationService {
     token: string,
     prisonCode: string,
     pageNumber: number = 1,
-  ): Promise<PaginatedResponse<Cas2ApplicationSummary>> {
+  ): Promise<PaginatedResponse<Cas2ApplicationSummaryDto>> {
     const applicationClient = this.applicationClientFactory(token)
 
     return applicationClient.getAllByPrison(prisonCode, pageNumber)
@@ -66,7 +66,7 @@ export default class ApplicationService {
     applicationOrigin: string,
     crnOrNomsNumber?: string,
     pageNumber: number = 1,
-  ): Promise<PaginatedResponse<Cas2ApplicationSummary>> {
+  ): Promise<PaginatedResponse<Cas2ApplicationSummaryDto>> {
     const applicationClient = this.applicationClientFactory(token)
 
     return applicationClient.getAllByOrigin(applicationOrigin, crnOrNomsNumber, pageNumber)

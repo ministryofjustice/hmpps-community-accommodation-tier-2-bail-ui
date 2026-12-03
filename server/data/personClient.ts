@@ -1,5 +1,4 @@
 import type {
-  Cas2OASysAssessmentMetadataDto,
   Cas2OAsysRiskToSelfDto,
   Cas2OAsysRoshRatingsDto,
   Cas2OAsysRoshSummaryDto,
@@ -35,13 +34,6 @@ export default class PersonClient {
     return this.restClient.get<Cas2OAsysRiskToSelfDto>({
       path: paths.people.oasys.riskToSelf({ crn }),
     })
-  }
-
-  async oasysMetadata(crn: string): Promise<Cas2OASysAssessmentMetadataDto> {
-    const encodedCrn = encodeURIComponent(crn)
-    const path = paths.people.oasys.metadata({ crn: encodedCrn })
-
-    return this.restClient.get<Cas2OASysAssessmentMetadataDto>({ path })
   }
 
   async oasysRoshRatings(crn: string): Promise<Cas2OAsysRoshRatingsDto> {
