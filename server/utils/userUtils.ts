@@ -35,6 +35,13 @@ export const sections = {
     shortTitle: 'Submitted applications',
     href: assessPaths.submittedApplications.index.pattern,
   },
+  viewAllReferrals: {
+    id: 'view-all-referrals',
+    title: 'View all referrals',
+    description: '<p>View all CAS2 for bail submitted referrals</p>',
+    shortTitle: 'View all referrals',
+    href: assessPaths.submittedApplications.index.pattern,
+  },
   managementInformationReports: {
     id: 'management-information-reports',
     title: 'Management information reports',
@@ -71,6 +78,9 @@ export const sectionsForUser = (userRoles: Array<string>): Array<ServiceSection>
   }
   if (hasRole(userRoles, 'CAS2_ADMIN')) {
     items.push(sections.submittedApplications)
+  }
+  if (hasRole(userRoles, 'CAS2_ASSESSOR')) {
+    items.push(sections.viewAllReferrals)
   }
   if (hasRole(userRoles, 'CAS2_MI')) {
     items.push(sections.managementInformationReports)
