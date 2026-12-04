@@ -134,7 +134,7 @@
     "url-value-parser": "^2.2.0"
   },
   "devDependencies": {
-    "@jgoz/esbuild-plugin-typecheck": "^4.0.5",
+    "@jgoz/esbuild-plugin-typecheck": "^5.0.0",
     "@ministryofjustice/eslint-config-hmpps": "^1.0.3",
     "@ministryofjustice/hmpps-probation-integration-e2e-tests": "1.317.0",
     "@pact-foundation/pact": "^17.1.4",
