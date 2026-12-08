@@ -196,9 +196,9 @@
     "diff": "^8.0.4",
     "moment": "^2.31.0",
     "@opentelemetry/core": "^2.12.0",
-    "undici": "^6.29.1",
+    "undici": "^6.29.2",
     "@kubernetes/client-node": {
-      "undici": "^8.12.2"
+      "undici": "^8.14.1"
     },
     "follow-redirects": "^1.16.2"
   }
