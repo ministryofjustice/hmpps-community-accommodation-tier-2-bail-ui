@@ -110,7 +110,7 @@
     "dotenv": "^17.4.2",
     "express": "^5.3.0",
     "express-session": "^1.19.0",
-    "fflate": "^0.8.3",
+    "fflate": "^0.8.4",
     "fishery": "^2.4.0",
     "govuk-frontend": "^5.14.0",
     "helmet": "^8.3.0",
