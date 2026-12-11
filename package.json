@@ -136,7 +136,7 @@
   "devDependencies": {
     "@jgoz/esbuild-plugin-typecheck": "^5.0.0",
     "@ministryofjustice/eslint-config-hmpps": "^1.0.3",
-    "@ministryofjustice/hmpps-probation-integration-e2e-tests": "1.317.0",
+    "@ministryofjustice/hmpps-probation-integration-e2e-tests": "1.347.0",
     "@pact-foundation/pact": "^17.1.4",
     "@pactflow/openapi-pact-comparator": "^1.15.0",
     "@tsconfig/node22": "^22.0.6",
