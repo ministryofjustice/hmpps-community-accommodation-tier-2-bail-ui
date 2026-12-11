@@ -21,6 +21,11 @@ jest.mock('../i18n/en/errors.json', () => {
     fundingSource: {
       empty: 'Select a funding source',
     },
+    manualRoshInformation: {
+      riskToChildren: {
+        empty: 'Select the risk they pose to children',
+      },
+    },
   }
 })
 
@@ -75,6 +80,23 @@ describe('catchValidationErrorOrPropogate', () => {
     expect(request.flash).toHaveBeenCalledWith('userInput', request.body)
 
     expect(response.redirect).toHaveBeenCalledWith('some/url')
+  })
+
+  it('looks up translations at nested paths', () => {
+    const error = createMock<SanitisedError>({
+      data: {
+        'invalid-params': [{ propertyName: '$.manualRoshInformation.riskToChildren', errorType: 'empty' }],
+      },
+    })
+
+    catchValidationErrorOrPropogate(request, response, error, 'some/url')
+
+    expect(request.flash).toHaveBeenCalledWith('errors', {
+      manualRoshInformation_riskToChildren: {
+        text: 'Select the risk they pose to children',
+        attributes: { 'data-cy-error-manualRoshInformation_riskToChildren': true },
+      },
+    })
   })
 
   it('gets errors from a ValidationError type', () => {
@@ -143,6 +165,21 @@ describe('catchValidationErrorOrPropogate', () => {
     expect(() => catchValidationErrorOrPropogate(request, response, error, 'some/url')).toThrow(
       'Cannot find a translation for an error at the path $.fundingSource with the type invalid',
     )
+  })
+
+  it.each([
+    ['$.fundingSource.empty', 'empty', 'Cannot find a translation for an error at the path $.fundingSource.empty'],
+    [
+      '$.manualRoshInformation',
+      'riskToChildren',
+      'Cannot find a translation for an error at the path $.manualRoshInformation with the type riskToChildren',
+    ],
+  ])('throws an error when the translation at %s is not a string', (propertyName, errorType, message) => {
+    const error = createMock<SanitisedError>({
+      data: { 'invalid-params': [{ propertyName, errorType }] },
+    })
+
+    expect(() => catchValidationErrorOrPropogate(request, response, error, 'some/url')).toThrow(message)
   })
 })
 
