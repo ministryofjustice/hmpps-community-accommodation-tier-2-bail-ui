@@ -1,0 +1,13 @@
+name: Set up npm 12
+description: Install npm 12 under the runner temporary directory
+
+runs:
+  using: composite
+  steps:
+    - name: Install npm 12
+      shell: bash
+      run: |
+        set -euo pipefail
+        npm install --global --prefix "$RUNNER_TEMP/npm" --ignore-scripts --no-audit --no-fund npm@12
+        echo "$RUNNER_TEMP/npm/bin" >> "$GITHUB_PATH"
+        "$RUNNER_TEMP/npm/bin/npm" --version

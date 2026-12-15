@@ -27,6 +27,9 @@ jobs:
     name: node build
     uses: ministryofjustice/hmpps-github-actions/.github/workflows/node_build.yml@v2 # WORKFLOW_VERSION
     secrets: inherit
+    with:
+      install_command: 'npm run setup'
+      npm_version: '12'
 
   node_unit_tests:
     name: node unit tests
@@ -40,6 +43,8 @@ jobs:
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: ".nvmrc"
+      - name: Set up npm 12
+        uses: ./.github/actions/setup-npm
       - name: Install dependencies
         run: npm ci --no-audit
       - name: unit tests
@@ -86,6 +91,8 @@ jobs:
         with:
           node-version-file: '.node-version'
           cache: 'npm'
+      - name: Set up npm 12
+        uses: ./.github/actions/setup-npm
       - name: Install dependencies
         run: npm ci --no-audit
       - name: Run type check
