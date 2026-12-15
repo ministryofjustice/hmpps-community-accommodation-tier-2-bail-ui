@@ -222,10 +222,10 @@ Or to run with Cypress UI:
 
 ## Running e2e tests
 
-Install Playwright
+Use Node.js 26, then install dependencies and Playwright:
 
 ```bash
-npm install
+npm run setup
 npx playwright install
 ```
 

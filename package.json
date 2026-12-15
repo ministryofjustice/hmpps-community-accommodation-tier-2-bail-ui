@@ -35,8 +35,8 @@
     "setup": "npm ci && hmpps-npm-script-run-allowlist"
   },
   "engines": {
-    "node": "^24.0.0",
-    "npm": "^11.0.0"
+    "node": "^26",
+    "npm": "^12"
   },
   "jest": {
     "transformIgnorePatterns": [
