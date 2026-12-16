@@ -17,6 +17,7 @@ export type { Cas2AssessmentStatusUpdate } from './models/Cas2AssessmentStatusUp
 export type { Cas2CohortDto } from './models/Cas2CohortDto';
 export type { Cas2CurrentApplication } from './models/Cas2CurrentApplication';
 export type { Cas2DeliusUserInfoDto } from './models/Cas2DeliusUserInfoDto';
+export type { Cas2EligibilityOverrideDto } from './models/Cas2EligibilityOverrideDto';
 export type { Cas2ExternalSubmittedApplicationDto } from './models/Cas2ExternalSubmittedApplicationDto';
 export type { Cas2MarkedAsArrived } from './models/Cas2MarkedAsArrived';
 export type { Cas2OASysAssessmentMetadataDto } from './models/Cas2OASysAssessmentMetadataDto';
