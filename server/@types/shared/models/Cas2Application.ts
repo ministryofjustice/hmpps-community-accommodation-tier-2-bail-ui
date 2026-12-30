@@ -22,6 +22,8 @@ export type Cas2Application = {
     document?: any;
     id: string;
     person: (FullPerson | RestrictedPerson | UnknownPerson);
+    referralContext?: string;
+    referredBy?: string;
     status: ApplicationStatus;
     submittedAt?: string;
     telephoneNumber?: string;
