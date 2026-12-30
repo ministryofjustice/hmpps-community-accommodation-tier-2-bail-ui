@@ -10,5 +10,7 @@ export type NewCas2Application = {
     crn: string;
     deliusEventNumber?: string;
     offenceId?: string;
+    referralContext?: string;
+    referredBy?: string;
 };
 
