@@ -191,7 +191,7 @@
     "minimatch": "^11.0.8",
     "eslint-plugin-import": "npm:eslint-plugin-import-x@^4.20.2",
     "csurf": {
-      "cookie": "1.0.2"
+      "cookie": "1.1.1"
     },
     "argparse": "^2.0.1",
     "tar": "^8.0.5",
