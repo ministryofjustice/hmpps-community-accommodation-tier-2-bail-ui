@@ -15,11 +15,18 @@ export default class SubmittedApplicationClient {
     this.restClient = new RestClient('submittedApplicationClient', config.apis.approvedPremises as ApiConfig, token)
   }
 
-  async all(pageNumber: number): Promise<PaginatedResponse<Cas2SubmittedApplicationSummary>> {
+  async all(
+    pageNumber: number,
+    crnNomisOrNacroRef?: string,
+  ): Promise<PaginatedResponse<Cas2SubmittedApplicationSummary>> {
+    const query: Record<string, string> = {}
+    if (crnNomisOrNacroRef) {
+      query.crnNomisOrNacroRef = crnNomisOrNacroRef
+    }
     return this.restClient.getPaginatedResponse<Cas2SubmittedApplicationSummary>({
       path: paths.submissions.index.pattern,
       page: pageNumber.toString(),
-      query: {},
+      query,
     })
   }
 

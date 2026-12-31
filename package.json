@@ -110,13 +110,13 @@
     "dotenv": "^17.4.2",
     "express": "^5.3.0",
     "express-session": "^1.19.0",
-    "fflate": "^0.8.3",
+    "fflate": "^0.8.4",
     "fishery": "^2.4.0",
     "govuk-frontend": "^5.14.0",
     "helmet": "^8.3.0",
     "http-errors": "^2.0.1",
     "jquery": "^3.7.1",
-    "jsonpath-plus": "10.4.0",
+    "jsonpath-plus": "^11.3.0",
     "jwt-decode": "^4.0.0",
     "method-override": "^3.0.0",
     "nocache": "^4.0.0",
@@ -134,9 +134,9 @@
     "url-value-parser": "^2.2.0"
   },
   "devDependencies": {
-    "@jgoz/esbuild-plugin-typecheck": "^4.0.5",
+    "@jgoz/esbuild-plugin-typecheck": "^5.0.0",
     "@ministryofjustice/eslint-config-hmpps": "^1.0.3",
-    "@ministryofjustice/hmpps-probation-integration-e2e-tests": "1.317.0",
+    "@ministryofjustice/hmpps-probation-integration-e2e-tests": "1.347.0",
     "@pact-foundation/pact": "^17.1.4",
     "@pactflow/openapi-pact-comparator": "^1.15.0",
     "@tsconfig/node22": "^22.0.6",
@@ -169,7 +169,7 @@
     "esbuild-plugin-copy": "^2.1.1",
     "esbuild-plugin-manifest": "^1.0.5",
     "esbuild-sass-plugin": "^3.7.0",
-    "glob": "^14.0.0",
+    "glob": "^14.0.9",
     "husky": "^9.1.7",
     "jest": "^30.5.2",
     "jest-diff": "^29.7.0",
@@ -187,6 +187,9 @@
     "typescript": "^5.9.3"
   },
   "overrides": {
+    "glob": "$glob",
+    "minimatch": "^11.0.8",
+    "eslint-plugin-import": "npm:eslint-plugin-import-x@^4.20.2",
     "csurf": {
       "cookie": "1.0.2"
     },
@@ -196,9 +199,9 @@
     "diff": "^8.0.4",
     "moment": "^2.31.0",
     "@opentelemetry/core": "^2.12.0",
-    "undici": "^6.29.1",
+    "undici": "^6.29.2",
     "@kubernetes/client-node": {
-      "undici": "^8.12.2"
+      "undici": "^8.14.1"
     },
     "follow-redirects": "^1.16.2"
   }

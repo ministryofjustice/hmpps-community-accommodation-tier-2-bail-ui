@@ -19,6 +19,7 @@ export default Factory.define<Cas2SubmittedApplicationSummary>(() => {
     status: 'submitted',
     crn,
     nomsNumber: faker.string.alphanumeric(5),
+    nacroReferralId: faker.string.uuid(),
     personSummary: { personType: 'Found', crn, name },
   }
 })

@@ -14,10 +14,14 @@ export default class SubmittedApplicationService {
     private readonly referenceDataClientFactory: RestClientBuilder<ReferenceDataClient>,
   ) {}
 
-  async getAll(token: string, pageNumber: number = 1): Promise<PaginatedResponse<Cas2SubmittedApplicationSummary>> {
+  async getAll(
+    token: string,
+    pageNumber: number = 1,
+    crnNomisOrNacroRef?: string,
+  ): Promise<PaginatedResponse<Cas2SubmittedApplicationSummary>> {
     const applicationClient = this.submittedApplicationClientFactory(token)
 
-    return applicationClient.all(pageNumber)
+    return applicationClient.all(pageNumber, crnNomisOrNacroRef)
   }
 
   async findApplication(token: string, id: string): Promise<SubmittedApplication> {

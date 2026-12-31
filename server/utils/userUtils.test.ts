@@ -18,6 +18,11 @@ describe('userUtils', () => {
       expect(sectionsForUser(['CAS2_ADMIN'])).toEqual(expected)
     })
 
+    it('should return correct sections for an assessor', () => {
+      const expected = [sections.viewAllReferrals]
+      expect(sectionsForUser(['CAS2_ASSESSOR'])).toEqual(expected)
+    })
+
     it('should return correct sections for a management information user', () => {
       const expected = [sections.managementInformationReports]
       expect(sectionsForUser(['CAS2_MI'])).toEqual(expected)

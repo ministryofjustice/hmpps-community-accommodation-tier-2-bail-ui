@@ -19,7 +19,7 @@
 //  Scenario: viewing the home page as an assessor
 //      Given I am logged in as an assessor
 //      When I visit the home page
-//      Then I see no cards
+//      Then I see the view all referrals card
 //      And I do not see the links to the interview question sheets
 //
 //  Scenario: viewing the home page as an Management Info user
@@ -91,6 +91,7 @@ context('Home', () => {
 
     //  Then I see the correct cards
     page.shouldShowCards(['submitted-applications'])
+    page.shouldNotShowCards(['view-all-referrals'])
 
     //  And I do not see the links to the interview question sheets
     page.shouldNotShowInterviewQuestionLinks()
@@ -107,7 +108,11 @@ context('Home', () => {
     HomePage.visit()
     const page = Page.verifyOnPage(HomePage)
 
-    //  Then I see no cards
+    //  Then I see the view all referrals card
+    page.shouldShowCards(['view-all-referrals'])
+    page.shouldShowViewAllReferralsLink()
+
+    //  And I do not see the referrer cards
     page.shouldNotShowCards(['applications', 'new-application-new-cohorts'])
 
     //  And I do not see the links to the interview question sheets
@@ -127,6 +132,7 @@ context('Home', () => {
 
     // Then I see the management info report downloads card
     page.shouldShowCards(['management-information-reports'])
+    page.shouldNotShowCards(['view-all-referrals'])
 
     //  And I do not see the links to the interview question sheets
     page.shouldNotShowInterviewQuestionLinks()

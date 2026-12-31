@@ -56,6 +56,13 @@ describe('submittedApplicationsController', () => {
         totalResults: '500',
       }) as PaginatedResponse<Cas2SubmittedApplicationSummary>
 
+      request = createMock<Request>({
+        user: { token },
+        query: {
+          page: '1',
+        },
+      })
+
       const paginationDetails = {
         hrefPrefix: paths.submittedApplications.index({}),
         pageNumber: 1,
@@ -67,13 +74,55 @@ describe('submittedApplicationsController', () => {
 
       await requestHandler(request, response, next)
 
-      expect(submittedApplicationService.getAll).toHaveBeenCalledWith(token, 1)
+      expect(submittedApplicationService.getAll).toHaveBeenCalledWith(token, 1, undefined)
       expect(response.render).toHaveBeenCalledWith('assess/applications/index', {
         applications,
         pageNumber: 1,
         totalPages: 50,
         hrefPrefix: paths.submittedApplications.index({}),
         pageHeading: 'Submitted Applications',
+      })
+    })
+
+    it('renders existing applications when the user has searched for a CRN, NOMIS number or Nacro reference', async () => {
+      const applications = [submittedApplication]
+
+      const paginatedResponse = paginatedResponseFactory.build({
+        data: applications,
+        totalPages: '50',
+        totalResults: '500',
+      }) as PaginatedResponse<Cas2SubmittedApplicationSummary>
+
+      request = createMock<Request>({
+        user: { token },
+        query: {
+          page: '1',
+          crnNomisOrNacroRef: 'X123456',
+        },
+      })
+
+      const paginationDetails = {
+        hrefPrefix: `${paths.submittedApplications.index({})}?crnNomisOrNacroRef=X123456&`,
+        pageNumber: 1,
+      }
+      ;(getPaginationDetails as jest.Mock).mockReturnValue(paginationDetails)
+      submittedApplicationService.getAll.mockResolvedValue(paginatedResponse)
+
+      const requestHandler = submittedApplicationsController.index()
+
+      await requestHandler(request, response, next)
+
+      expect(getPaginationDetails).toHaveBeenCalledWith(request, paths.submittedApplications.index({}), {
+        crnNomisOrNacroRef: 'X123456',
+      })
+      expect(submittedApplicationService.getAll).toHaveBeenCalledWith(token, 1, 'X123456')
+      expect(response.render).toHaveBeenCalledWith('assess/applications/index', {
+        applications,
+        pageNumber: 1,
+        totalPages: 50,
+        hrefPrefix: `${paths.submittedApplications.index({})}?crnNomisOrNacroRef=X123456&`,
+        pageHeading: 'Submitted Applications',
+        crnNomisOrNacroRef: 'X123456',
       })
     })
   })

@@ -279,6 +279,9 @@ describe('assessmentsTableRows', () => {
           text: applicationA.crn,
         },
         {
+          text: applicationA.nacroReferralId,
+        },
+        {
           text: '10 December 2022',
         },
       ],
@@ -291,6 +294,9 @@ describe('assessmentsTableRows', () => {
         },
         {
           text: applicationB.crn,
+        },
+        {
+          text: applicationB.nacroReferralId,
         },
         {
           text: '11 December 2022',
